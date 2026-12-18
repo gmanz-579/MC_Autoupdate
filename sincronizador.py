@@ -159,8 +159,13 @@ def main():
                 subprocess.Popen([cfg["launcher"]], cwd=os.path.dirname(cfg["launcher"]))
             ventana.after(1500, ventana.destroy)
         except Exception as e:
-            ventana.after(0, lambda: messagebox.showerror("Error", f"No se pudo actualizar:\n{e}"))
-            ventana.after(0, ventana.destroy)
+            def avisar_y_abrir():
+                messagebox.showwarning("Sincronizador",
+                                       f"No se pudo actualizar, se abre el launcher igual:\n{e}")
+                if cfg.get("launcher") and os.path.exists(cfg["launcher"]):
+                    subprocess.Popen([cfg["launcher"]], cwd=os.path.dirname(cfg["launcher"]))
+                ventana.destroy()
+            ventana.after(0, avisar_y_abrir)
 
     threading.Thread(target=trabajo, daemon=True).start()
     ventana.mainloop()
