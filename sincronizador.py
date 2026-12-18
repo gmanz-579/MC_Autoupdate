@@ -129,21 +129,43 @@ def cargar_fuente():
         ctypes.windll.gdi32.AddFontResourceExW(ruta, 0x10, 0)  # 0x10 = FR_PRIVATE
 
 
-def preparar_clic():
-    """Deja el sonido de clic listo en un .wav temporal y devuelve la función que lo reproduce."""
-    if sys.platform != "win32":
-        return lambda: None
-    import winsound
-    ruta = os.path.join(tempfile.gettempdir(), "mc_autoupdate_clic.wav")
-    with open(ruta, "wb") as f:
-        f.write(base64.b64decode(recursos.CLIC_WAV))
-    flags = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
-    return lambda: winsound.PlaySound(ruta, flags)
+class Audio:
+    """Clic y música a la vez con MCI de Windows (winsound no puede sonar dos cosas juntas)."""
+
+    def __init__(self):
+        self.ok = sys.platform == "win32"
+        if not self.ok:
+            return
+        import ctypes
+        self._mci = ctypes.windll.winmm.mciSendStringW
+        tmp = tempfile.gettempdir()
+        clic = os.path.join(tmp, "mc_autoupdate_clic.wav")
+        musica = os.path.join(tmp, "mc_autoupdate_musica.mp3")
+        for ruta, datos in ((clic, recursos.CLIC_WAV), (musica, recursos.MUSICA_MP3)):
+            with open(ruta, "wb") as f:
+                f.write(base64.b64decode(datos))
+        self.mci(f'open "{clic}" type waveaudio alias clic')
+        self.mci(f'open "{musica}" type mpegvideo alias musica')
+        self.mci("setaudio musica volume to 350")  # música más baja que el clic (0 a 1000)
+
+    def mci(self, comando):
+        if self.ok:
+            self._mci(comando, None, 0, None)
+
+    def clic(self):
+        self.mci("play clic from 0")
+
+    def musica(self, sonar):
+        self.mci("play musica repeat" if sonar else "pause musica")
+
+    def cerrar(self):
+        self.mci("close all")
 
 
 def main():
     cfg = cargar_config()
-    sonar_clic = preparar_clic()
+    cfg.setdefault("musica", True)
+    audio = Audio()
     cfg.setdefault("mods", MODS_POR_DEFECTO)
 
     cargar_fuente()
@@ -182,17 +204,16 @@ def main():
 
     botones = {}
 
-    def boton(cx, cy, contenido, accion):
-        w, h = 280, 48
+    def boton(cx, cy, contenido, accion, w=280, h=48, tam=13):
         x0, y0, x1, y1 = cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2
-        tag = f"boton_{contenido}"
+        tag = "boton_" + contenido.replace(" ", "_")
         lienzo.create_rectangle(x0, y0, x1, y1, fill="#000000", outline="", tags=tag)
         cara = lienzo.create_rectangle(x0 + 2, y0 + 2, x1 - 2, y1 - 2, fill="#6f6f6f",
                                        outline="#a8a8a8", width=2, tags=tag)
-        ids = texto(cx, cy, contenido, 13, "white")
+        ids = texto(cx, cy, contenido, tam, "white")
         for i in ids:
             lienzo.addtag_withtag(tag, i)
-        botones[contenido] = {"cara": cara, "texto": ids[1], "activo": True}
+        botones[contenido] = {"cara": cara, "texto": ids[1], "ids": ids, "tag": tag, "activo": True}
 
         def entrar(_):
             if botones[contenido]["activo"]:
@@ -206,7 +227,7 @@ def main():
 
         def clic(_):
             if botones[contenido]["activo"]:
-                sonar_clic()
+                audio.clic()
                 accion()
 
         lienzo.tag_bind(tag, "<Enter>", entrar)
@@ -214,7 +235,9 @@ def main():
         lienzo.tag_bind(tag, "<Button-1>", clic)
 
     def habilitar(activo):
-        for b in botones.values():
+        for nombre, b in botones.items():
+            if nombre == "musica":  # la música se puede silenciar siempre
+                continue
             b["activo"] = activo
             lienzo.itemconfig(b["cara"], fill="#6f6f6f" if activo else "#3c3c3c",
                               outline="#a8a8a8" if activo else "#555555")
@@ -244,12 +267,35 @@ def main():
                 return
             sincronizar(archivos, cfg["mods"], estado)
             sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
-            estado("Listo, ya podés abrir el juego.")
-            ventana.after(2500, ventana.destroy)
+            ventana.after(0, terminado)
         except Exception as e:
             estado("")
             ventana.after(0, lambda: messagebox.showerror(NOMBRE, f"No se pudo actualizar:\n{e}"))
             ventana.after(0, lambda: habilitar(True))
+
+    def cerrar():
+        audio.cerrar()
+        ventana.destroy()
+
+    def boton_cerrar():
+        ventana.after(250, cerrar)  # deja sonar el clic antes de cerrar
+
+    def terminado():
+        lienzo.itemconfig(ids_estado[1], fill="#55ff55")
+        cambiar_texto(ids_estado, "Instalado correctamente")
+        for nombre in ("Cambiar carpeta", "Actualizar"):
+            lienzo.itemconfig(botones[nombre]["tag"], state="hidden")
+            botones[nombre]["activo"] = False
+        boton(ancho // 2, 640, "Cerrar", boton_cerrar)
+
+    def alternar_musica():
+        cfg["musica"] = not cfg["musica"]
+        guardar_config(cfg)
+        audio.musica(cfg["musica"])
+        cambiar_texto(botones["musica"]["ids"], texto_musica())
+
+    def texto_musica():
+        return "Música: Sí" if cfg["musica"] else "Música: No"
 
     def actualizar():
         guardar_config(cfg)
@@ -259,6 +305,11 @@ def main():
 
     boton(ancho // 2 - 150, 640, "Cambiar carpeta", cambiar_carpeta)
     boton(ancho // 2 + 150, 640, "Actualizar", actualizar)
+    boton(ancho - 95, 22, "musica", alternar_musica, w=170, h=32, tam=10)
+    cambiar_texto(botones["musica"]["ids"], texto_musica())
+
+    ventana.protocol("WM_DELETE_WINDOW", cerrar)
+    audio.musica(cfg["musica"])
 
     ventana.mainloop()
 
