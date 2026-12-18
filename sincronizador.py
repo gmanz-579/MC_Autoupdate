@@ -1,10 +1,11 @@
 # MC Autoupdate
 # Compilar: python -m PyInstaller --onefile --noconsole --name "MC Autoupdate" --icon "%CD%\icono.ico" --distpath . --workpath %TEMP%\pyi --specpath %TEMP%\pyi sincronizador.py
-import hashlib, json, os, subprocess, sys, tempfile, threading
+import base64, hashlib, json, os, subprocess, sys, tempfile, threading
 from urllib.parse import quote
 import tkinter as tk
 from tkinter import filedialog, messagebox
 import requests
+import recursos  # fondo y fuente embebidos
 
 NOMBRE = "MC Autoupdate"
 EXE_EN_REPO = "MC Autoupdate.exe"
@@ -114,27 +115,111 @@ def sincronizar(archivos, carpeta, estado):
             descargar(archivo, ruta)
 
 
+def cargar_fuente():
+    """Registra la fuente Monocraft solo para este programa (no la instala en Windows)."""
+    ruta = os.path.join(tempfile.gettempdir(), "Monocraft.ttf")
+    with open(ruta, "wb") as f:
+        f.write(base64.b64decode(recursos.FUENTE_TTF))
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.gdi32.AddFontResourceExW(ruta, 0x10, 0)  # 0x10 = FR_PRIVATE
+
+
+def preparar_clic():
+    """Deja el sonido de clic listo en un .wav temporal y devuelve la función que lo reproduce."""
+    if sys.platform != "win32":
+        return lambda: None
+    import winsound
+    ruta = os.path.join(tempfile.gettempdir(), "mc_autoupdate_clic.wav")
+    with open(ruta, "wb") as f:
+        f.write(base64.b64decode(recursos.CLIC_WAV))
+    flags = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
+    return lambda: winsound.PlaySound(ruta, flags)
+
+
 def main():
     cfg = cargar_config()
+    sonar_clic = preparar_clic()
     cfg.setdefault("mods", MODS_POR_DEFECTO)
 
+    cargar_fuente()
     ventana = tk.Tk()
     ventana.title(NOMBRE)
-    ventana.geometry("460x160")
     ventana.resizable(False, False)
     icono = tk.PhotoImage(data=ICONO_PNG)
     ventana.iconphoto(True, icono)
 
-    tk.Label(ventana, text="Carpeta de mods:").pack(pady=(12, 0))
-    etiqueta_ruta = tk.Label(ventana, text=cfg["mods"], wraplength=440, fg="gray25")
-    etiqueta_ruta.pack()
-    etiqueta = tk.Label(ventana, text="", wraplength=440)
-    etiqueta.pack(pady=4)
-    botones = tk.Frame(ventana)
-    botones.pack(pady=6)
+    fondo = tk.PhotoImage(data=recursos.FONDO_PNG)
+    ancho, alto = fondo.width(), fondo.height()
+    x = (ventana.winfo_screenwidth() - ancho) // 2
+    y = (ventana.winfo_screenheight() - alto) // 2
+    ventana.geometry(f"{ancho}x{alto}+{x}+{y}")  # centrada en la pantalla
 
-    def estado(texto):
-        ventana.after(0, lambda: etiqueta.config(text=texto))
+    lienzo = tk.Canvas(ventana, width=ancho, height=alto, highlightthickness=0, bd=0)
+    lienzo.pack()
+    lienzo.create_image(0, 0, image=fondo, anchor="nw")
+
+    def texto(cx, cy, contenido, tam, color, ancho_max=None):
+        """Texto con sombra, estilo Minecraft. Devuelve los dos ids (sombra, texto)."""
+        fuente = ("Monocraft", tam)
+        sombra = lienzo.create_text(cx + 2, cy + 2, text=contenido, font=fuente, fill="#3f3f3f",
+                                    width=ancho_max, justify="center")
+        frente = lienzo.create_text(cx, cy, text=contenido, font=fuente, fill=color,
+                                    width=ancho_max, justify="center")
+        return sombra, frente
+
+    def cambiar_texto(ids, contenido):
+        for i in ids:
+            lienzo.itemconfig(i, text=contenido)
+
+    texto(ancho // 2, 490, "Carpeta de mods", 16, "white")
+    ids_ruta = texto(ancho // 2, 525, cfg["mods"], 11, "#d0d0d0", ancho - 60)
+    ids_estado = texto(ancho // 2, 575, "", 12, "#ffff55", ancho - 60)
+
+    botones = {}
+
+    def boton(cx, cy, contenido, accion):
+        w, h = 280, 48
+        x0, y0, x1, y1 = cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2
+        tag = f"boton_{contenido}"
+        lienzo.create_rectangle(x0, y0, x1, y1, fill="#000000", outline="", tags=tag)
+        cara = lienzo.create_rectangle(x0 + 2, y0 + 2, x1 - 2, y1 - 2, fill="#6f6f6f",
+                                       outline="#a8a8a8", width=2, tags=tag)
+        ids = texto(cx, cy, contenido, 13, "white")
+        for i in ids:
+            lienzo.addtag_withtag(tag, i)
+        botones[contenido] = {"cara": cara, "texto": ids[1], "activo": True}
+
+        def entrar(_):
+            if botones[contenido]["activo"]:
+                lienzo.itemconfig(cara, fill="#7e8bc0", outline="#c6cdf0")
+                lienzo.config(cursor="hand2")
+
+        def salir(_):
+            if botones[contenido]["activo"]:
+                lienzo.itemconfig(cara, fill="#6f6f6f", outline="#a8a8a8")
+            lienzo.config(cursor="")
+
+        def clic(_):
+            if botones[contenido]["activo"]:
+                sonar_clic()
+                accion()
+
+        lienzo.tag_bind(tag, "<Enter>", entrar)
+        lienzo.tag_bind(tag, "<Leave>", salir)
+        lienzo.tag_bind(tag, "<Button-1>", clic)
+
+    def habilitar(activo):
+        for b in botones.values():
+            b["activo"] = activo
+            lienzo.itemconfig(b["cara"], fill="#6f6f6f" if activo else "#3c3c3c",
+                              outline="#a8a8a8" if activo else "#555555")
+            lienzo.itemconfig(b["texto"], fill="white" if activo else "#8a8a8a")
+        if not activo:
+            lienzo.config(cursor="")
+
+    def estado(contenido):
+        ventana.after(0, lambda: cambiar_texto(ids_estado, contenido))
 
     def cambiar_carpeta():
         elegida = filedialog.askdirectory(title="Elegí la carpeta mods", initialdir=cfg["mods"])
@@ -145,7 +230,7 @@ def main():
             elegida = os.path.join(elegida, "mods")
         cfg["mods"] = elegida
         guardar_config(cfg)
-        etiqueta_ruta.config(text=elegida)
+        cambiar_texto(ids_ruta, elegida)
 
     def trabajo():
         try:
@@ -156,23 +241,20 @@ def main():
             sincronizar(archivos, cfg["mods"], estado)
             sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
             estado("Listo, ya podés abrir el juego.")
-            ventana.after(2000, ventana.destroy)
+            ventana.after(2500, ventana.destroy)
         except Exception as e:
+            estado("")
             ventana.after(0, lambda: messagebox.showerror(NOMBRE, f"No se pudo actualizar:\n{e}"))
-            ventana.after(0, lambda: boton_actualizar.config(state="normal"))
-            ventana.after(0, lambda: boton_cambiar.config(state="normal"))
+            ventana.after(0, lambda: habilitar(True))
 
     def actualizar():
         guardar_config(cfg)
-        boton_actualizar.config(state="disabled")
-        boton_cambiar.config(state="disabled")
+        habilitar(False)
         estado("Buscando actualizaciones...")
         threading.Thread(target=trabajo, daemon=True).start()
 
-    boton_cambiar = tk.Button(botones, text="Cambiar carpeta...", width=18, command=cambiar_carpeta)
-    boton_cambiar.pack(side="left", padx=6)
-    boton_actualizar = tk.Button(botones, text="Actualizar", width=18, command=actualizar)
-    boton_actualizar.pack(side="left", padx=6)
+    boton(ancho // 2 - 150, 640, "Cambiar carpeta", cambiar_carpeta)
+    boton(ancho // 2 + 150, 640, "Actualizar", actualizar)
 
     ventana.mainloop()
 
