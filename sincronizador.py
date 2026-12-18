@@ -8,7 +8,7 @@ import requests
 
 NOMBRE = "MC Autoupdate"
 EXE_EN_REPO = "MC Autoupdate.exe"
-ARBOL_URL = "https://api.github.com/repos/gmanz-579/MC_Autoupdate/git/trees/main?recursive=1"
+LISTA_URL = "https://raw.githubusercontent.com/gmanz-579/MC_Autoupdate/lista/lista.json"
 RAW_URL = "https://raw.githubusercontent.com/gmanz-579/MC_Autoupdate/main/"
 
 APPDATA = os.getenv("APPDATA", os.path.expanduser("~"))
@@ -27,10 +27,10 @@ def huella(ruta):
 
 
 def listar():
-    """Todos los archivos del repo (con subcarpetas), en una sola consulta."""
-    r = requests.get(ARBOL_URL, timeout=30)
+    """Todos los archivos del repo (con subcarpetas), desde lista.json (lo genera GitHub Actions)."""
+    r = requests.get(LISTA_URL, timeout=30)
     r.raise_for_status()
-    archivos = [e for e in r.json()["tree"] if e["type"] == "blob"]
+    archivos = r.json()
     for e in archivos:
         e["download_url"] = RAW_URL + quote(e["path"])
     return archivos

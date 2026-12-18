@@ -1,0 +1,42 @@
+# Cada vez que hacés Push, genera lista.json (archivos + huellas) en la rama "lista".
+# MC Autoupdate lee ese archivo en vez de usar la API de GitHub (que tiene límite de 60/hora).
+name: Generar lista
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar lista.json
+        run: |
+          git ls-tree -r -z HEAD | python3 -c '
+          import json, sys
+          archivos = []
+          for linea in sys.stdin.buffer.read().decode("utf-8").split("\0"):
+              if not linea:
+                  continue
+              info, ruta = linea.split("\t", 1)
+              modo, tipo, sha = info.split()
+              if tipo == "blob":
+                  archivos.append({"path": ruta, "sha": sha})
+          json.dump(archivos, open("/tmp/lista.json", "w"), indent=1)
+          '
+
+      - name: Publicar en la rama lista
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan lista
+          git rm -rf --quiet .
+          cp /tmp/lista.json lista.json
+          git add lista.json
+          git commit -m "Lista de archivos"
+          git push -f origin lista
