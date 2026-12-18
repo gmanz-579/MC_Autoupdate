@@ -1,11 +1,13 @@
 # Sincronizador de mods
 # Compilar: python -m PyInstaller --onefile --noconsole --distpath . --workpath %TEMP%\pyi --specpath %TEMP%\pyi sincronizador.py
 import hashlib, json, os, subprocess, sys, tempfile, threading
+from urllib.parse import quote
 import tkinter as tk
 from tkinter import filedialog, messagebox
 import requests
 
-REPO_API = "https://api.github.com/repos/gmanz-579/MC_Autoupdate/contents"
+ARBOL_URL = "https://api.github.com/repos/gmanz-579/MC_Autoupdate/git/trees/main?recursive=1"
+RAW_URL = "https://raw.githubusercontent.com/gmanz-579/MC_Autoupdate/main/"
 
 APPDATA = os.getenv("APPDATA", os.path.expanduser("~"))
 CONFIG = os.path.join(APPDATA, "SincronizadorMods", "config.json")
@@ -21,10 +23,14 @@ def huella(ruta):
     return h.hexdigest()
 
 
-def listar(carpeta=""):
-    r = requests.get(f"{REPO_API}/{carpeta}", timeout=30)
+def listar():
+    """Todos los archivos del repo (con subcarpetas), en una sola consulta."""
+    r = requests.get(ARBOL_URL, timeout=30)
     r.raise_for_status()
-    return [e for e in r.json() if e["type"] == "file"]
+    archivos = [e for e in r.json()["tree"] if e["type"] == "blob"]
+    for e in archivos:
+        e["download_url"] = RAW_URL + quote(e["path"])
+    return archivos
 
 
 def descargar(archivo, destino):
@@ -76,11 +82,11 @@ def primera_vez(cfg):
         guardar_config(cfg)
 
 
-def auto_actualizar():
+def auto_actualizar(archivos):
     """Si el sincronizador.exe del repo es distinto a este, se reemplaza y se reinicia."""
     if not getattr(sys, "frozen", False):
         return False
-    remoto = next((e for e in listar() if e["name"] == "sincronizador.exe"), None)
+    remoto = next((e for e in archivos if e["path"] == "sincronizador.exe"), None)
     exe = sys.executable
     if remoto is None or remoto["sha"] == huella(exe):
         return False
@@ -95,9 +101,24 @@ def auto_actualizar():
     return True
 
 
-def sincronizar(carpeta, estado):
+def sincronizar_carpetas(archivos, carpeta_juego, estado):
+    """Copia cualquier carpeta del repo (config, resourcepacks, shaderpacks, kubejs...)
+    a la carpeta del juego, con la misma estructura. No borra lo que no esté en el repo."""
+    for archivo in archivos:
+        if "/" not in archivo["path"] or archivo["path"].startswith("mods/"):
+            continue
+        ruta = os.path.join(carpeta_juego, *archivo["path"].split("/"))
+        if not os.path.exists(ruta) or huella(ruta) != archivo["sha"]:
+            estado(f"Actualizando {archivo['path']}")
+            os.makedirs(os.path.dirname(ruta), exist_ok=True)
+            descargar(archivo, ruta)
+
+
+def sincronizar(archivos, carpeta, estado):
     os.makedirs(carpeta, exist_ok=True)
-    esperados = {e["name"]: e for e in listar("mods") if e["name"].endswith(".jar")}
+    esperados = {e["path"][5:]: e for e in archivos
+                 if e["path"].startswith("mods/") and e["path"].count("/") == 1
+                 and e["path"].endswith(".jar")}
 
     for nombre in os.listdir(carpeta):
         if nombre.endswith(".jar") and nombre not in esperados:
@@ -127,10 +148,12 @@ def main():
 
     def trabajo():
         try:
-            if auto_actualizar():
+            archivos = listar()
+            if auto_actualizar(archivos):
                 ventana.after(0, ventana.destroy)
                 return
-            sincronizar(cfg["mods"], estado)
+            sincronizar(archivos, cfg["mods"], estado)
+            sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
             estado("Listo. Abriendo launcher...")
             if cfg.get("launcher") and os.path.exists(cfg["launcher"]):
                 subprocess.Popen([cfg["launcher"]], cwd=os.path.dirname(cfg["launcher"]))
