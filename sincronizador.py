@@ -104,18 +104,52 @@ def sincronizar_carpetas(archivos, carpeta_juego, estado):
     return cambios
 
 
+def mandar_a_papelera(ruta):
+    """Manda un archivo a la papelera de reciclaje de Windows (se puede recuperar)."""
+    if sys.platform != "win32":
+        os.remove(ruta)
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    class SHFILEOPSTRUCTW(ctypes.Structure):
+        _fields_ = [("hwnd", wintypes.HWND), ("wFunc", wintypes.UINT),
+                    ("pFrom", wintypes.LPCWSTR), ("pTo", wintypes.LPCWSTR),
+                    ("fFlags", ctypes.c_ushort), ("fAnyOperationsAborted", wintypes.BOOL),
+                    ("hNameMappings", ctypes.c_void_p), ("lpszProgressTitle", wintypes.LPCWSTR)]
+
+    FO_DELETE, FOF_SILENT, FOF_NOCONFIRMATION, FOF_ALLOWUNDO, FOF_NOERRORUI = 3, 0x4, 0x10, 0x40, 0x400
+    op = SHFILEOPSTRUCTW(wFunc=FO_DELETE, pFrom=os.path.abspath(ruta) + "\0",
+                         fFlags=FOF_SILENT | FOF_NOCONFIRMATION | FOF_ALLOWUNDO | FOF_NOERRORUI)
+    if ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op)) != 0:
+        raise OSError(f"No se pudo mandar a la papelera: {ruta}")
+
+
+def mods_del_repo(archivos):
+    return {e["path"][5:]: e for e in archivos
+            if e["path"].startswith("mods/") and e["path"].count("/") == 1
+            and e["path"].endswith(".jar")}
+
+
+def mods_ajenos(archivos, carpeta, instalados):
+    """Los .jar de la carpeta que no son del modpack ni los instaló este programa antes."""
+    if not os.path.isdir(carpeta):
+        return []
+    esperados = mods_del_repo(archivos)
+    return sorted(n for n in os.listdir(carpeta)
+                  if n.endswith(".jar") and n not in esperados and n not in instalados)
+
+
 def sincronizar(archivos, carpeta, estado):
     """Deja la carpeta mods igual a la del repo. Devuelve cuántos archivos cambió."""
     cambios = 0
     os.makedirs(carpeta, exist_ok=True)
-    esperados = {e["path"][5:]: e for e in archivos
-                 if e["path"].startswith("mods/") and e["path"].count("/") == 1
-                 and e["path"].endswith(".jar")}
+    esperados = mods_del_repo(archivos)
 
     for nombre in os.listdir(carpeta):
         if nombre.endswith(".jar") and nombre not in esperados:
             estado(f"Borrando {nombre}")
-            os.remove(os.path.join(carpeta, nombre))
+            mandar_a_papelera(os.path.join(carpeta, nombre))
             cambios += 1
 
     for nombre, archivo in esperados.items():
@@ -266,14 +300,41 @@ def main():
         guardar_config(cfg)
         cambiar_texto(ids_ruta, elegida)
 
+    def preguntar(mensaje):
+        """Muestra una pregunta Sí/No desde el hilo de trabajo y espera la respuesta."""
+        respuesta = {}
+        listo = threading.Event()
+
+        def mostrar_pregunta():
+            respuesta["si"] = messagebox.askyesno(NOMBRE, mensaje, icon="warning")
+            listo.set()
+
+        ventana.after(0, mostrar_pregunta)
+        listo.wait()
+        return respuesta["si"]
+
+    def cancelado():
+        lienzo.itemconfig(ids_estado[1], fill="white")
+        cambiar_texto(ids_estado, "Cancelado, no se tocó nada")
+        habilitar(True)
+
     def trabajo():
         try:
             archivos = listar()
             if auto_actualizar(archivos):
                 ventana.after(0, ventana.destroy)
                 return
+            ajenos = mods_ajenos(archivos, cfg["mods"], cfg.get("instalados", []))
+            if ajenos and not preguntar(
+                    f"La carpeta tiene mods, ¿proseguir?\n\n"
+                    f"Hay {len(ajenos)} mod(s) que no son del modpack. "
+                    f"Si seguís, se mandan a la papelera."):
+                ventana.after(0, cancelado)
+                return
             cambios = sincronizar(archivos, cfg["mods"], estado)
             cambios += sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
+            cfg["instalados"] = sorted(mods_del_repo(archivos))
+            guardar_config(cfg)
             ventana.after(0, lambda: terminado(cambios))
         except Exception as e:
             estado("")
@@ -323,6 +384,7 @@ def main():
     def actualizar():
         guardar_config(cfg)
         habilitar(False)
+        lienzo.itemconfig(ids_estado[1], fill="#ffff55")
         estado("Buscando actualizaciones...")
         threading.Thread(target=trabajo, daemon=True).start()
 
