@@ -69,8 +69,10 @@ def auto_actualizar(archivos):
     """Si el .exe del repo es distinto a este, se reemplaza y se reinicia."""
     if not getattr(sys, "frozen", False):
         return False
-    remoto = next((e for e in archivos if e["path"] == EXE_EN_REPO), None)
     exe = sys.executable
+    if os.path.isdir(os.path.join(os.path.dirname(exe), ".git")):
+        return False  # corre desde tu carpeta del repo: no se pisa con la versión de GitHub
+    remoto = next((e for e in archivos if e["path"] == EXE_EN_REPO), None)
     if remoto is None or remoto["sha"] == huella(exe):
         return False
     nuevo = exe + ".new"
@@ -80,7 +82,9 @@ def auto_actualizar(archivos):
     with open(bat, "w") as f:
         f.write(f'@echo off\ntimeout /t 2 /nobreak >nul\n'
                 f'move /y "{nuevo}" "{exe}"\nstart "" "{exe}"\ndel "%~f0"\n')
-    subprocess.Popen(["cmd", "/c", bat], creationflags=subprocess.CREATE_NO_WINDOW)
+    # PYINSTALLER_RESET_ENVIRONMENT: que el .exe nuevo arranque como instancia independiente
+    entorno = {**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"}
+    subprocess.Popen(["cmd", "/c", bat], env=entorno, creationflags=subprocess.CREATE_NO_WINDOW)
     return True
 
 
