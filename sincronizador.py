@@ -90,7 +90,9 @@ def auto_actualizar(archivos):
 
 def sincronizar_carpetas(archivos, carpeta_juego, estado):
     """Copia cualquier carpeta del repo (config, resourcepacks, shaderpacks, kubejs...)
-    a la carpeta del juego, con la misma estructura. No borra lo que no esté en el repo."""
+    a la carpeta del juego, con la misma estructura. No borra lo que no esté en el repo.
+    Devuelve cuántos archivos cambió."""
+    cambios = 0
     for archivo in archivos:
         if "/" not in archivo["path"] or archivo["path"].startswith("mods/"):
             continue
@@ -98,10 +100,13 @@ def sincronizar_carpetas(archivos, carpeta_juego, estado):
         if not os.path.exists(ruta) or huella(ruta) != archivo["sha"]:
             estado(f"Actualizando {archivo['path']}")
             os.makedirs(os.path.dirname(ruta), exist_ok=True)
-            descargar(archivo, ruta)
+            cambios += descargar(archivo, ruta)
+    return cambios
 
 
 def sincronizar(archivos, carpeta, estado):
+    """Deja la carpeta mods igual a la del repo. Devuelve cuántos archivos cambió."""
+    cambios = 0
     os.makedirs(carpeta, exist_ok=True)
     esperados = {e["path"][5:]: e for e in archivos
                  if e["path"].startswith("mods/") and e["path"].count("/") == 1
@@ -111,12 +116,14 @@ def sincronizar(archivos, carpeta, estado):
         if nombre.endswith(".jar") and nombre not in esperados:
             estado(f"Borrando {nombre}")
             os.remove(os.path.join(carpeta, nombre))
+            cambios += 1
 
     for nombre, archivo in esperados.items():
         ruta = os.path.join(carpeta, nombre)
         if not os.path.exists(ruta) or huella(ruta) != archivo["sha"]:
             estado(f"Descargando {nombre}")
-            descargar(archivo, ruta)
+            cambios += descargar(archivo, ruta)
+    return cambios
 
 
 def cargar_fuente():
@@ -265,9 +272,9 @@ def main():
             if auto_actualizar(archivos):
                 ventana.after(0, ventana.destroy)
                 return
-            sincronizar(archivos, cfg["mods"], estado)
-            sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
-            ventana.after(0, terminado)
+            cambios = sincronizar(archivos, cfg["mods"], estado)
+            cambios += sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
+            ventana.after(0, lambda: terminado(cambios))
         except Exception as e:
             estado("")
             ventana.after(0, lambda: messagebox.showerror(NOMBRE, f"No se pudo actualizar:\n{e}"))
@@ -280,13 +287,29 @@ def main():
     def boton_cerrar():
         ventana.after(250, cerrar)  # deja sonar el clic antes de cerrar
 
-    def terminado():
-        lienzo.itemconfig(ids_estado[1], fill="#55ff55")
-        cambiar_texto(ids_estado, "Instalado correctamente")
-        for nombre in ("Cambiar carpeta", "Actualizar"):
-            lienzo.itemconfig(botones[nombre]["tag"], state="hidden")
-            botones[nombre]["activo"] = False
-        boton(ancho // 2, 640, "Cerrar", boton_cerrar)
+    def mostrar(nombres, visible):
+        for nombre in nombres:
+            b = botones[nombre]
+            lienzo.itemconfig(b["tag"], state="normal" if visible else "hidden")
+            b["activo"] = visible
+            lienzo.itemconfig(b["cara"], fill="#6f6f6f", outline="#a8a8a8")
+            lienzo.itemconfig(b["texto"], fill="white")
+
+    def terminado(cambios):
+        if cambios:
+            lienzo.itemconfig(ids_estado[1], fill="#55ff55")
+            cambiar_texto(ids_estado, "Instalado correctamente")
+        else:
+            lienzo.itemconfig(ids_estado[1], fill="white")
+            cambiar_texto(ids_estado, "No se actualizó, no hay ninguna actualización")
+        mostrar(("Cambiar carpeta", "Actualizar"), False)
+        mostrar(("Volver atrás", "Cerrar"), True)
+
+    def volver():
+        mostrar(("Volver atrás", "Cerrar"), False)
+        mostrar(("Cambiar carpeta", "Actualizar"), True)
+        lienzo.itemconfig(ids_estado[1], fill="#ffff55")
+        cambiar_texto(ids_estado, "")
 
     def alternar_musica():
         cfg["musica"] = not cfg["musica"]
@@ -305,6 +328,9 @@ def main():
 
     boton(ancho // 2 - 150, 640, "Cambiar carpeta", cambiar_carpeta)
     boton(ancho // 2 + 150, 640, "Actualizar", actualizar)
+    boton(ancho // 2 - 150, 640, "Volver atrás", volver)
+    boton(ancho // 2 + 150, 640, "Cerrar", boton_cerrar)
+    mostrar(("Volver atrás", "Cerrar"), False)
     boton(ancho - 95, 22, "musica", alternar_musica, w=170, h=32, tam=10)
     cambiar_texto(botones["musica"]["ids"], texto_musica())
 
