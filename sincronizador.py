@@ -15,6 +15,10 @@ RAW_URL = "https://raw.githubusercontent.com/gmanz-579/MC_Autoupdate/main/"
 APPDATA = os.getenv("APPDATA", os.path.expanduser("~"))
 CONFIG = os.path.join(APPDATA, NOMBRE, "config.json")
 MODS_POR_DEFECTO = os.path.join(APPDATA, ".minecraft", "mods")
+FORGE_URL = ("https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.32/"
+             "forge-1.20.1-47.4.32-installer.jar")
+FORGE_SHA1 = "f0cc7ca229a7df939e17357ebf8078401879bd29"
+FORGE_MINIMO = (47, 4, 20)  # si ya tiene Forge 1.20.1 igual o más nuevo que este, no instala nada
 ICONO_PNG = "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"
 
 
@@ -195,6 +199,63 @@ def sincronizar(archivos, carpeta, estado, enlaces):
         if nombre not in esperados or not esperados[nombre].get("link"):
             del enlaces[nombre]
     return cambios
+
+
+class AvisoForge(Exception):
+    """Problema con Forge que el usuario puede resolver solo (se muestra tal cual)."""
+
+
+def forge_instalado(mc):
+    for ruta in glob.glob(os.path.join(mc, "versions", "1.20.1-forge-*")):
+        nombre = os.path.basename(ruta)
+        try:
+            version = tuple(int(x) for x in nombre.split("-forge-")[1].split("."))
+        except ValueError:
+            continue
+        if version >= FORGE_MINIMO and os.path.exists(os.path.join(ruta, nombre + ".json")):
+            return True
+    return False
+
+
+def buscar_java(mc):
+    """Java que trae el launcher de Minecraft (el normal o el de Microsoft Store); si no, el del sistema."""
+    bases = [os.path.join(mc, "runtime"),
+             os.path.join(os.getenv("LOCALAPPDATA", ""), "Packages",
+                          "Microsoft.4297127D64EC6_8wekyb3d8bbwe", "LocalCache", "Local", "runtime")]
+    for patron in ("java-runtime-gamma", "*"):  # gamma = Java 17, el de Minecraft 1.20.1
+        for base in bases:
+            for java in glob.glob(os.path.join(base, patron, "*", "*", "bin", "java.exe")):
+                return java
+    return shutil.which("java")
+
+
+def instalar_forge(mc, estado):
+    """Instala Forge 1.20.1 en el launcher oficial si no está. Devuelve True si lo instaló."""
+    if sys.platform != "win32" or forge_instalado(mc):
+        return False
+    if not any(os.path.exists(os.path.join(mc, f)) for f in
+               ("launcher_profiles.json", "launcher_profiles_microsoft_store.json")):
+        return False  # la carpeta no es del launcher oficial (CurseForge, Prism, etc.): no se toca
+    java = buscar_java(mc)
+    if not java:
+        raise AvisoForge("No se encontró Java para instalar Forge.\n\nAbrí Minecraft 1.20.1 normal "
+                         "(sin mods) una vez desde el launcher, cerralo y volvé a tocar Actualizar.")
+    estado("Descargando Forge 1.20.1")
+    jar = os.path.join(TEMP, "forge-installer.jar")
+    r = requests.get(FORGE_URL, timeout=120)
+    r.raise_for_status()
+    if hashlib.sha1(r.content).hexdigest() != FORGE_SHA1:
+        raise RuntimeError("el instalador de Forge descargado no coincide con el original")
+    with open(jar, "wb") as f:
+        f.write(r.content)
+    estado("Instalando Forge 1.20.1 (puede tardar unos minutos)")
+    p = subprocess.run([java, "-jar", jar, "--installClient", mc], cwd=TEMP, capture_output=True,
+                       text=True, errors="replace", timeout=1800,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if p.returncode != 0 or not forge_instalado(mc):
+        final = (p.stdout + p.stderr).strip().splitlines()[-5:]
+        raise RuntimeError("el instalador de Forge falló: " + " | ".join(final))
+    return True
 
 
 def carpeta_temporal():
@@ -405,7 +466,16 @@ def main():
             cambios += sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
             cfg["instalados"] = sorted(mods_del_repo(archivos))
             guardar_config(cfg)
-            ventana.after(0, lambda: terminado(cambios))
+            forge, error_forge = False, None
+            try:
+                forge = instalar_forge(os.path.dirname(cfg["mods"]), estado)
+            except AvisoForge as e:
+                error_forge = str(e)
+            except (requests.ConnectionError, requests.Timeout):
+                error_forge = "No se pudo descargar Forge. Revisá tu conexión y volvé a tocar Actualizar."
+            except Exception as e:
+                error_forge = f"Error de MC Autoupdate al instalar Forge, contacte con Gonza.\n\nDetalle: {e}"
+            ventana.after(0, lambda: terminado(cambios, forge, error_forge))
         except (requests.ConnectionError, requests.Timeout):
             estado("")
             ventana.after(0, lambda: messagebox.showerror(
@@ -433,8 +503,11 @@ def main():
             lienzo.itemconfig(b["cara"], fill="#6f6f6f", outline="#a8a8a8")
             lienzo.itemconfig(b["texto"], fill="white")
 
-    def terminado(cambios):
-        if cambios:
+    def terminado(cambios, forge=False, error_forge=None):
+        if forge:
+            lienzo.itemconfig(ids_estado[1], fill="#55ff55")
+            cambiar_texto(ids_estado, "Instalado correctamente, Forge incluido")
+        elif cambios:
             lienzo.itemconfig(ids_estado[1], fill="#55ff55")
             cambiar_texto(ids_estado, "Instalado correctamente")
         else:
@@ -442,6 +515,12 @@ def main():
             cambiar_texto(ids_estado, "No se actualizó, no hay ninguna actualización")
         mostrar(("Cambiar carpeta", "Actualizar"), False)
         mostrar(("Volver atrás", "Cerrar"), True)
+        if forge:
+            messagebox.showinfo(NOMBRE, "Forge 1.20.1 quedó instalado.\n\nEn el launcher elegí el "
+                                "perfil \"forge\" para jugar. Si el launcher estaba abierto, "
+                                "cerralo y abrilo de nuevo.")
+        if error_forge:
+            messagebox.showerror(NOMBRE, error_forge)
 
     def volver():
         mostrar(("Volver atrás", "Cerrar"), False)
