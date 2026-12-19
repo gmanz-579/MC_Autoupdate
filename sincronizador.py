@@ -67,8 +67,8 @@ def guardar_config(cfg):
 
 def auto_actualizar(archivos):
     """Si el .exe del repo es distinto a este, se reemplaza y se reinicia."""
-    if not getattr(sys, "frozen", False):
-        return False
+    if not getattr(sys, "frozen", False) or sys.platform != "win32":
+        return False  # solo el .exe de Windows se autoactualiza
     exe = sys.executable
     if os.path.isdir(os.path.join(os.path.dirname(exe), ".git")):
         return False  # corre desde tu carpeta del repo: no se pisa con la versión de GitHub
@@ -369,9 +369,16 @@ def main():
             cfg["instalados"] = sorted(mods_del_repo(archivos))
             guardar_config(cfg)
             ventana.after(0, lambda: terminado(cambios))
-        except Exception as e:
+        except (requests.ConnectionError, requests.Timeout):
             estado("")
-            ventana.after(0, lambda: messagebox.showerror(NOMBRE, f"No se pudo actualizar:\n{e}"))
+            ventana.after(0, lambda: messagebox.showerror(
+                NOMBRE, "No se pudo conectar a internet. Revisá tu conexión y probá de nuevo."))
+            ventana.after(0, lambda: habilitar(True))
+        except Exception as e:
+            # repo sin commit, lista.json faltante o rota, archivo que no está en GitHub, etc.
+            estado("")
+            ventana.after(0, lambda: messagebox.showerror(
+                NOMBRE, f"Error de MC Autoupdate, contacte con Gonza.\n\nDetalle: {e}"))
             ventana.after(0, lambda: habilitar(True))
 
     def cerrar():
