@@ -1,6 +1,6 @@
 # MC Autoupdate
 # Compilar: python -m PyInstaller --onefile --noconsole --name "MC Autoupdate" --icon "%CD%\icono.ico" --distpath . --workpath %TEMP%\pyi --specpath %TEMP%\pyi sincronizador.py
-import base64, hashlib, json, os, subprocess, sys, tempfile, threading
+import base64, glob, hashlib, json, os, shutil, subprocess, sys, tempfile, threading
 from urllib.parse import quote
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -160,11 +160,30 @@ def sincronizar(archivos, carpeta, estado):
     return cambios
 
 
+def carpeta_temporal():
+    """Carpeta temporal propia de esta ejecución. Así dos MC Autoupdate abiertos (o uno que
+    se está cerrando tras autoactualizarse) no se pisan archivos que el otro tiene en uso."""
+    import time
+    for vieja in glob.glob(os.path.join(tempfile.gettempdir(), "mc_autoupdate_*")):
+        # limpia las de ejecuciones anteriores (de más de 6 horas, para no tocar una abierta)
+        if os.path.isdir(vieja) and time.time() - os.path.getmtime(vieja) > 6 * 3600:
+            shutil.rmtree(vieja, ignore_errors=True)
+    return tempfile.mkdtemp(prefix="mc_autoupdate_")
+
+
+TEMP = None
+
+
+def escribir_temporal(nombre, datos_b64):
+    ruta = os.path.join(TEMP, nombre)
+    with open(ruta, "wb") as f:
+        f.write(base64.b64decode(datos_b64))
+    return ruta
+
+
 def cargar_fuente():
     """Registra la fuente Monocraft solo para este programa (no la instala en Windows)."""
-    ruta = os.path.join(tempfile.gettempdir(), "Monocraft.ttf")
-    with open(ruta, "wb") as f:
-        f.write(base64.b64decode(recursos.FUENTE_TTF))
+    ruta = escribir_temporal("Monocraft.ttf", recursos.FUENTE_TTF)
     if sys.platform == "win32":
         import ctypes
         ctypes.windll.gdi32.AddFontResourceExW(ruta, 0x10, 0)  # 0x10 = FR_PRIVATE
@@ -179,12 +198,8 @@ class Audio:
             return
         import ctypes
         self._mci = ctypes.windll.winmm.mciSendStringW
-        tmp = tempfile.gettempdir()
-        clic = os.path.join(tmp, "mc_autoupdate_clic.wav")
-        musica = os.path.join(tmp, "mc_autoupdate_musica.mp3")
-        for ruta, datos in ((clic, recursos.CLIC_WAV), (musica, recursos.MUSICA_MP3)):
-            with open(ruta, "wb") as f:
-                f.write(base64.b64decode(datos))
+        clic = escribir_temporal("clic.wav", recursos.CLIC_WAV)
+        musica = escribir_temporal("musica.mp3", recursos.MUSICA_MP3)
         self.mci(f'open "{clic}" type waveaudio alias clic')
         self.mci(f'open "{musica}" type mpegvideo alias musica')
         self.mci("setaudio musica volume to 350")  # música más baja que el clic (0 a 1000)
@@ -203,7 +218,25 @@ class Audio:
         self.mci("close all")
 
 
+def ya_abierto():
+    """True si ya hay otro MC Autoupdate abierto (mutex con nombre de Windows)."""
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    global _MUTEX  # se guarda para que el mutex viva mientras el programa está abierto
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    _MUTEX = kernel32.CreateMutexW(None, False, "MC_Autoupdate_instancia")
+    return ctypes.get_last_error() == 183  # ERROR_ALREADY_EXISTS
+
+
 def main():
+    global TEMP
+    if ya_abierto():
+        raiz = tk.Tk()
+        raiz.withdraw()
+        messagebox.showinfo(NOMBRE, "MC Autoupdate ya está abierto.")
+        return
+    TEMP = carpeta_temporal()
     cfg = cargar_config()
     cfg.setdefault("musica", True)
     audio = Audio()
