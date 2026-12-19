@@ -126,9 +126,37 @@ def mandar_a_papelera(ruta):
 
 
 def mods_del_repo(archivos):
-    return {e["path"][5:]: e for e in archivos
-            if e["path"].startswith("mods/") and e["path"].count("/") == 1
-            and e["path"].endswith(".jar")}
+    """Mods del repo: los .jar, y los .jar.link (mods de más de 100 MB que se bajan de un link).
+    La clave es siempre el nombre del .jar que tiene que quedar en la carpeta."""
+    mods = {}
+    for e in archivos:
+        if not e["path"].startswith("mods/") or e["path"].count("/") != 1:
+            continue
+        nombre = e["path"][5:]
+        if nombre.endswith(".jar"):
+            mods[nombre] = e
+        elif nombre.endswith(".jar.link"):
+            mods[nombre[:-5]] = dict(e, link=True)
+    return mods
+
+
+def descargar_por_link(archivo, destino):
+    """Baja el .jar desde la URL que tiene adentro el archivo .jar.link."""
+    r = requests.get(archivo["download_url"], timeout=30)
+    r.raise_for_status()
+    url = r.text.strip().splitlines()[0].strip()
+    temporal = destino + ".part"
+    with requests.get(url, stream=True, timeout=60, headers={"User-Agent": "Mozilla/5.0"}) as r:
+        r.raise_for_status()
+        with open(temporal, "wb") as f:
+            for bloque in r.iter_content(65536):
+                f.write(bloque)
+    with open(temporal, "rb") as f:
+        if f.read(2) != b"PK":  # un .jar es un zip: si no empieza así, el link no era directo
+            os.remove(temporal)
+            raise RuntimeError(f"El link de {os.path.basename(destino)} no descarga un .jar")
+    os.replace(temporal, destino)
+    return True
 
 
 def mods_ajenos(archivos, carpeta, instalados):
@@ -140,8 +168,9 @@ def mods_ajenos(archivos, carpeta, instalados):
                   if n.endswith(".jar") and n not in esperados and n not in instalados)
 
 
-def sincronizar(archivos, carpeta, estado):
-    """Deja la carpeta mods igual a la del repo. Devuelve cuántos archivos cambió."""
+def sincronizar(archivos, carpeta, estado, enlaces):
+    """Deja la carpeta mods igual a la del repo. Devuelve cuántos archivos cambió.
+    enlaces: {nombre del .jar: huella del .jar.link con el que se bajó} (se guarda en la config)."""
     cambios = 0
     os.makedirs(carpeta, exist_ok=True)
     esperados = mods_del_repo(archivos)
@@ -154,9 +183,17 @@ def sincronizar(archivos, carpeta, estado):
 
     for nombre, archivo in esperados.items():
         ruta = os.path.join(carpeta, nombre)
-        if not os.path.exists(ruta) or huella(ruta) != archivo["sha"]:
+        if archivo.get("link"):
+            if not os.path.exists(ruta) or enlaces.get(nombre) != archivo["sha"]:
+                estado(f"Descargando {nombre}")
+                cambios += descargar_por_link(archivo, ruta)
+                enlaces[nombre] = archivo["sha"]
+        elif not os.path.exists(ruta) or huella(ruta) != archivo["sha"]:
             estado(f"Descargando {nombre}")
             cambios += descargar(archivo, ruta)
+    for nombre in list(enlaces):
+        if nombre not in esperados or not esperados[nombre].get("link"):
+            del enlaces[nombre]
     return cambios
 
 
@@ -364,7 +401,7 @@ def main():
                     f"Si seguís, se mandan a la papelera."):
                 ventana.after(0, cancelado)
                 return
-            cambios = sincronizar(archivos, cfg["mods"], estado)
+            cambios = sincronizar(archivos, cfg["mods"], estado, cfg.setdefault("enlaces", {}))
             cambios += sincronizar_carpetas(archivos, os.path.dirname(cfg["mods"]), estado)
             cfg["instalados"] = sorted(mods_del_repo(archivos))
             guardar_config(cfg)
