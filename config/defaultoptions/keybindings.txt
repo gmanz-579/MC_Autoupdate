@@ -137,7 +137,7 @@ key_gui.xaero_zoom_out:key.keyboard.unknown:NONE
 key_gui.xaero_new_waypoint:key.keyboard.b:NONE
 key_gui.xaero_waypoints_key:key.keyboard.u:NONE
 key_gui.xaero_enlarge_map:key.keyboard.z:NONE
-key_gui.xaero_toggle_map:key.keyboard.unknown:NONE
+key_gui.xaero_toggle_map:key.keyboard.m:NONE
 key_gui.xaero_toggle_waypoints:key.keyboard.unknown:NONE
 key_gui.xaero_toggle_map_waypoints:key.keyboard.unknown:NONE
 key_gui.xaero_toggle_slime:key.keyboard.unknown:NONE
@@ -166,7 +166,7 @@ key_key.aether_redux.shoot_fireball.desc:key.keyboard.equal:NONE
 key_key.sophisticatedcore.sort:key.keyboard.unknown:NONE
 key_key.sophisticatedcore.transfer_to_storage:key.keyboard.left.bracket:NONE
 key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.unknown:NONE
-key_gui.xaero_open_map:key.keyboard.m:NONE
+key_gui.xaero_open_map:key.keyboard.unknown:NONE
 key_gui.xaero_open_settings:key.keyboard.right.bracket:NONE
 key_gui.xaero_world_map_server_settings:key.keyboard.unknown:NONE
 key_gui.xaero_map_zoom_in:key.keyboard.unknown:NONE

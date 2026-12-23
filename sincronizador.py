@@ -301,23 +301,23 @@ class Aviso(Exception):
 
 
 # options: líneas de options.txt. hojas: calidad de hojas de Embeddium. luces: Sodium Dynamic Lights.
-# shaders: False los apaga, None no los toca.
+# shaders: False los apaga, None no los toca. humo: el de las fogatas (gasta mucho). minimapa: Xaero.
 GRAFICOS = {
     "Potato": {
         "options": {"renderDistance": "6", "simulationDistance": "5", "entityDistanceScaling": "0.5",
                     "biomeBlendRadius": "0", "particles": "2", "renderClouds": '"false"',
                     "graphicsMode": "0", "ao": "false", "entityShadows": "false"},
-        "hojas": "FAST", "luces": "OFF", "shaders": False},
+        "hojas": "FAST", "luces": "OFF", "shaders": False, "humo": False, "minimapa": False},
     "Medio": {
         "options": {"renderDistance": "10", "simulationDistance": "8", "entityDistanceScaling": "1.0",
                     "biomeBlendRadius": "2", "particles": "1", "renderClouds": '"fast"',
                     "graphicsMode": "1", "ao": "true", "entityShadows": "true"},
-        "hojas": "FAST", "luces": "FAST", "shaders": False},
+        "hojas": "FAST", "luces": "FAST", "shaders": False, "humo": False, "minimapa": False},
     "Altos": {
         "options": {"renderDistance": "12", "simulationDistance": "10", "entityDistanceScaling": "1.5",
                     "biomeBlendRadius": "3", "particles": "0", "renderClouds": '"true"',
                     "graphicsMode": "1", "ao": "true", "entityShadows": "true"},
-        "hojas": "FANCY", "luces": "REALTIME", "shaders": None},
+        "hojas": "FANCY", "luces": "REALTIME", "shaders": None, "humo": True, "minimapa": True},
 }
 
 
@@ -385,9 +385,35 @@ def reemplazar_en(ruta, patron, nuevo):
             f.write(re.sub(patron, nuevo, contenido, count=1, flags=re.M))
 
 
+def tecla_minimapa(mc):
+    """La M prende y apaga el minimapa, salvo que el jugador ya le haya puesto otra tecla
+    o use la M para otra cosa."""
+    tecla, eme, ruta = "key_gui.xaero_toggle_map", "key.keyboard.m", os.path.join(mc, "options.txt")
+    if os.path.exists(ruta):
+        with open(ruta, encoding="utf-8") as f:
+            teclas = dict(l.split(":", 1) for l in f.read().splitlines() if l.startswith("key_") and ":" in l)
+        ocupada = any(v == eme for c, v in teclas.items() if c != "key_gui.xaero_open_map")
+        if ocupada or teclas.get(tecla, "key.keyboard.unknown") != "key.keyboard.unknown":
+            return {}
+    return {tecla: eme}
+
+
+def cambiar_humo(ruta, prendido):
+    """Prende o apaga el humo de las fogatas (opciones de partículas de Embeddium Extra)."""
+    if not os.path.exists(ruta):
+        return
+    with open(ruta, encoding="utf-8") as f:
+        opciones = json.load(f)
+    otras = opciones.setdefault("particle_settings", {}).setdefault("other", {})
+    for humo in ("campfire_cosy_smoke", "campfire_signal_smoke"):
+        otras["minecraft:" + humo] = prendido
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(opciones, f, indent=2)
+
+
 def aplicar_graficos(mc, nivel):
     g = GRAFICOS[nivel]
-    cambiar_options(mc, g["options"])
+    cambiar_options(mc, {**g["options"], **tecla_minimapa(mc)})
     config = os.path.join(mc, "config")
     reemplazar_en(os.path.join(config, "embeddium-options.json"),
                   r'("leaves_quality":\s*)"\w+"', rf'\g<1>"{g["hojas"]}"')
@@ -396,6 +422,9 @@ def aplicar_graficos(mc, nivel):
     if g["shaders"] is False:
         reemplazar_en(os.path.join(config, "oculus.properties"),
                       r'^enableShaders=\w+', "enableShaders=false")
+    cambiar_humo(os.path.join(config, "sodium-extra-options.json"), g["humo"])
+    for perfil in glob.glob(os.path.join(config, "xaero", "minimap", "profiles", "*.cfg")):
+        reemplazar_en(perfil, r'^display_minimap = \w+', f"display_minimap = {str(g['minimapa']).lower()}")
 
 
 def carpeta_temporal():
