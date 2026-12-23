@@ -29,6 +29,8 @@ jobs:
                   archivos.append({"path": ruta, "sha": sha})
           json.dump(archivos, open("/tmp/lista.json", "w"), indent=1)
           '
+          # fecha y hora de esta subida (la muestra MC Autoupdate al terminar)
+          date -u '+{"fecha": "%Y-%m-%dT%H:%M:%SZ"}' > /tmp/version.json
 
       - name: Publicar en la rama lista
         run: |
@@ -37,6 +39,7 @@ jobs:
           git checkout --orphan lista
           git rm -rf --quiet .
           cp /tmp/lista.json lista.json
-          git add lista.json
+          cp /tmp/version.json version.json
+          git add lista.json version.json
           git commit -m "Lista de archivos"
           git push -f origin lista
