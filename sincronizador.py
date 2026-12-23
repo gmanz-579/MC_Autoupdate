@@ -121,7 +121,7 @@ def sincronizar_carpetas(archivos, carpeta_juego, estado, registrar):
     """Copia cualquier carpeta del repo (config, resourcepacks, shaderpacks, kubejs...)
     a la carpeta del juego, con la misma estructura. No borra lo que no esté en el repo."""
     for archivo in archivos:
-        if "/" not in archivo["path"] or archivo["path"].startswith("mods/"):
+        if "/" not in archivo["path"] or archivo["path"].startswith(("mods/", ".github/")):
             continue
         ruta = os.path.join(carpeta_juego, *archivo["path"].split("/"))
         existia = os.path.exists(ruta)
@@ -321,6 +321,9 @@ GRAFICOS = {
 }
 
 
+MINECRAFT_ABIERTO = "Minecraft está abierto. Cerralo y probá de nuevo."
+
+
 def minecraft_abierto(mc):
     """True si Minecraft está abierto: mientras corre, Windows no deja renombrar su log."""
     log = os.path.join(mc, "logs", "latest.log")
@@ -337,7 +340,7 @@ def cambiar_options(mc, nuevos):
     """Cambia solo esas líneas de options.txt (lo demás queda igual). Devuelve cuántas cambiaron.
     Antes guarda una copia en options_respaldo.txt."""
     if minecraft_abierto(mc):
-        raise Aviso("Minecraft está abierto. Cerralo y probá de nuevo.")
+        raise Aviso(MINECRAFT_ABIERTO)
     ruta = os.path.join(mc, "options.txt")
     lineas = ["version:3465"]  # 3465 = Minecraft 1.20.1
     if os.path.exists(ruta):
@@ -686,6 +689,9 @@ class Ventana:
 
     # ---------- actualizar ----------
     def actualizar(self):
+        if minecraft_abierto(self.mc):
+            messagebox.showwarning(NOMBRE, MINECRAFT_ABIERTO)
+            return
         guardar_config(self.cfg)
         self.cambios = []
         self.lista.config(state="normal")
@@ -774,6 +780,8 @@ class Ventana:
             self.en_ventana(self.terminado, fecha, forge, error_forge, bool(java))
         except (requests.ConnectionError, requests.Timeout):
             self.en_ventana(self.fallo, "No se pudo conectar a internet. Revisá tu conexión y probá de nuevo.")
+        except PermissionError:  # Windows no deja cambiar un archivo que se está usando
+            self.en_ventana(self.fallo, MINECRAFT_ABIERTO)
         except Exception as e:
             # repo sin commit, lista.json faltante o rota, archivo que no está en GitHub, etc.
             self.en_ventana(self.fallo, f"Error de MC Autoupdate, contacte con Gonza.\n\nDetalle: {e}")
