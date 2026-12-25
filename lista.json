@@ -1,0 +1,722 @@
+[
+ {
+  "path": ".gitattributes",
+  "sha": "dfe0770424b2a19faf507a501ebfc23be8f54e7b"
+ },
+ {
+  "path": ".github/workflows/lista.yml",
+  "sha": "f68a501bbb1c25b24496dbdcf4b7740d6fd6dcda"
+ },
+ {
+  "path": "MC Autoupdate.exe",
+  "sha": "836c6695164baeaf281b251592aa1ff6843ec6dd"
+ },
+ {
+  "path": "compilar.bat",
+  "sha": "7ce1866961664f1f2dc4fdc05f5b0f95c89384cc"
+ },
+ {
+  "path": "config/cinematic_belongings-client.toml",
+  "sha": "918f148fa7c7f7f9ece320fcedf95ff56bd88367"
+ },
+ {
+  "path": "config/defaultoptions/keybindings.txt",
+  "sha": "a1ea19f322586f904215101b0842c222fa55da7c"
+ },
+ {
+  "path": "config/epicarsenal-common.toml",
+  "sha": "4beb3fe3e3974c3a5dc5c28125676479a19a275d"
+ },
+ {
+  "path": "icono.ico",
+  "sha": "113b9af3b4ab886bca5eff453e6662ee836a9730"
+ },
+ {
+  "path": "mods/AdvanceArmy-1.20.1-1.0-beta.jar",
+  "sha": "302f7311067a1bdd3b8637f999bdca3da2c76d89"
+ },
+ {
+  "path": "mods/AetherVillages-1.20.1-1.0.7-forge.jar",
+  "sha": "d240ead00d3022ea37af3720aeb1fbaef7cdf148"
+ },
+ {
+  "path": "mods/ArsArms-1.20.1-3.0.4.jar",
+  "sha": "f72257b3ca5f051f3213fb46c3fed72d86da1e12"
+ },
+ {
+  "path": "mods/BadOptimizations-3.0.1-1.20.1.jar",
+  "sha": "ad35bd66cdc8f8d66b028635752e174a70294d3d"
+ },
+ {
+  "path": "mods/BetterPingDisplay-1.20.1-1.1.jar",
+  "sha": "8fb04887a76860a2cbd77bf701ef41609803fca0"
+ },
+ {
+  "path": "mods/BorderlessWindow-1.20-1.6.0.jar",
+  "sha": "3112e60fbd9f3a9f5b4d55d62992516881eeaccb"
+ },
+ {
+  "path": "mods/Create Encased-1.20.1-1.8-ht2.jar",
+  "sha": "5b21a5885cabf0407d2712f9ad4c57004bbc4fba"
+ },
+ {
+  "path": "mods/Create-Addon-Startup-Fix-1.20.1-1.0.0.jar",
+  "sha": "68018d91ccdd0b7d71de4a0486fb3038ba1ccf82"
+ },
+ {
+  "path": "mods/CreativeCore_FORGE_v2.12.44_mc1.20.1.jar",
+  "sha": "51a69fd274b55c5eb3ae3db74282872a1f2993ab"
+ },
+ {
+  "path": "mods/EpicFight Nightfall-3.4.2-all.jar",
+  "sha": "f1956ba39d0c6cb5f11efebcf7d5fcec8e78627d"
+ },
+ {
+  "path": "mods/EpicFight-Resurrection-forge1.20.1-0.20.12.2.jar",
+  "sha": "e56f71de2b9aaba3c35105605f2901d95065d672"
+ },
+ {
+  "path": "mods/Evolved-Mekanism-1.20.1-1.3.0-fix3.jar",
+  "sha": "c29a91a3e8ca73974970b29544dc8d7539bb3720"
+ },
+ {
+  "path": "mods/FarmersDelight-1.20.1-1.3.4.jar",
+  "sha": "5504419d76b82ae6cca17011f1854ad1001604f0"
+ },
+ {
+  "path": "mods/Fibers Gunspack Forge v1.3.5 BETA (1.18.2-1.20.1).jar",
+  "sha": "8c4fa9aae176be56f4a2c365464dd1667462d310"
+ },
+ {
+  "path": "mods/Iglee-s-Library-1.20.1-1.2.7-fix2.jar",
+  "sha": "5c419e8442287ef8150c9212aea3444dad26d51d"
+ },
+ {
+  "path": "mods/ImmediatelyFast-Forge-1.5.6+1.20.4.jar",
+  "sha": "bed11b20432084062d9badbcd9a0a09b8e9af681"
+ },
+ {
+  "path": "mods/ItemPhysic_FORGE_v1.8.17_mc1.20.1.jar",
+  "sha": "a937e9b7c80e5686f1b88c2892fb2ca0698a701f"
+ },
+ {
+  "path": "mods/L_Enders_Cataclysm-3.31.jar",
+  "sha": "9ef4962c2348b877cded962125770855c5caa699"
+ },
+ {
+  "path": "mods/Mekanism-1.20.1-10.4.16.80.jar",
+  "sha": "439b2fdb5f54671793fe189a6296d8fbe3da5750"
+ },
+ {
+  "path": "mods/MekanismAdditions-1.20.1-10.4.16.80.jar",
+  "sha": "63d9d16209e8a3e706458515debc89c98206c2ab"
+ },
+ {
+  "path": "mods/MekanismDelight-1.20.1-1.1.3.jar",
+  "sha": "6da2e7654b210da7b0eb5abb97a9be7962050f6e"
+ },
+ {
+  "path": "mods/MekanismGenerators-1.20.1-10.4.16.80.jar",
+  "sha": "6dd716dfa7a52a5d0d7508d184382fb76aaeacad"
+ },
+ {
+  "path": "mods/MekanismTools-1.20.1-10.4.16.80.jar",
+  "sha": "0e998f9c46866d9b45c131774ae1d7b03fdff3de"
+ },
+ {
+  "path": "mods/MekanismWeapons-1.20.1-4.2.1.jar",
+  "sha": "e2c4e650079de49ad77d57aee8bd281072f44bf3"
+ },
+ {
+  "path": "mods/Patchouli-1.20.1-85-FORGE.jar",
+  "sha": "3b72c0df1639371050b9d8fb68a5e3bd7d5f6acf"
+ },
+ {
+  "path": "mods/Pehkui-3.8.2+1.20.1-forge.jar",
+  "sha": "a56c29ecbbae28b9ac490db25fb2eba9c29e501c"
+ },
+ {
+  "path": "mods/PlayfulCats-Forge-1.20.1.jar",
+  "sha": "72443c784796799d02a458461e559c518e8e1df2"
+ },
+ {
+  "path": "mods/Quark-4.0-462.jar",
+  "sha": "ec2b06b40acd32d9ce6a2ed70a2933db1199428a"
+ },
+ {
+  "path": "mods/SAFX-1.20.1-1.1-beta.jar",
+  "sha": "cbfad8ccfaf2876a60056edec741643942d87834"
+ },
+ {
+  "path": "mods/ShoulderSurfing-Forge-1.20.1-5.4.0.jar",
+  "sha": "8650b82400191d49ae132c0ea210c0fe373c2149"
+ },
+ {
+  "path": "mods/Steam_Rails-1.7.4-forge-mc1.20.1.jar",
+  "sha": "6040869f22a8c182a0debcab4ddf959d940db49e"
+ },
+ {
+  "path": "mods/StreamsReflowing-1.20.1-forge-2.17.5.jar",
+  "sha": "acf813ad4cb534d4c789e634d73fbff66539cfa2"
+ },
+ {
+  "path": "mods/Tacz-IDF-2.12.0.jar",
+  "sha": "1135f8eb66aa1479af69bd8147957fedf5b5c3f4"
+ },
+ {
+  "path": "mods/TerraBlender-forge-1.20.1-3.0.1.10.jar",
+  "sha": "8d98a9f0fcf7060736d9a8155216300d9a7085da"
+ },
+ {
+  "path": "mods/Terralith_1.20.x_v2.5.4.jar",
+  "sha": "0f16effbd52af7cf8c0840a9fd610e93ced6eab4"
+ },
+ {
+  "path": "mods/UndergroundBunkers-1.0.5-1.20.x-forge.jar",
+  "sha": "f4c0a4585dc6df1932ecbd8e57dc3c53bc96178d"
+ },
+ {
+  "path": "mods/WaT-Fifth-Gate.jar",
+  "sha": "357349e734b6e7cde5b0f0fa971615bfea08c2ba"
+ },
+ {
+  "path": "mods/WarMacineLib-1.20.1-1.0-beta.jar",
+  "sha": "28849891b8a6a1981a37dab93e01a3445360c67c"
+ },
+ {
+  "path": "mods/WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar",
+  "sha": "874ed33141b68942568c2044eeb85d3f636327ba"
+ },
+ {
+  "path": "mods/Yazz's Dungeons The Sequel - 1.20.1 - 1.0.1.jar",
+  "sha": "5d5d83f8ebfae34fbf252185d4048b942d2fe52a"
+ },
+ {
+  "path": "mods/YeehawTowns-1.0.2-1.20.1-forge.jar",
+  "sha": "9372280daf3fc0a47a67930a031f35e7ace94b83"
+ },
+ {
+  "path": "mods/YungsApi-1.20-Forge-4.0.6.jar",
+  "sha": "ddb721cdf3b23baa2ee7d9df63e4b4c45d2b6b27"
+ },
+ {
+  "path": "mods/YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+  "sha": "56beaaf2e0e5dbb15258c006f2be2eff265fa36d"
+ },
+ {
+  "path": "mods/Zeta-1.0-31.jar",
+  "sha": "bd7ff2987b850cb2736f8de6ce7cea9c25597df6"
+ },
+ {
+  "path": "mods/adamsarsplus-1.20.1-5.0.3.jar",
+  "sha": "1cd5e782693968166cdcc5e59b882b7aaa4708ae"
+ },
+ {
+  "path": "mods/aether-1.20.1-1.5.2-neoforge.jar",
+  "sha": "2b699f3e251c38d8a7c41bd21343d28a0802d9ec"
+ },
+ {
+  "path": "mods/aether-redux-2.0.19-1.20.1-neoforge.jar",
+  "sha": "442786b3fdea311edeb7c94fcd1192da6327e363"
+ },
+ {
+  "path": "mods/alexsmobs-1.22.9.jar",
+  "sha": "ac36beb1f528d1d04a42a971b76eb288ce46ae06"
+ },
+ {
+  "path": "mods/alltheleaks-1.1.6-1.20.1-forge.jar",
+  "sha": "717a05ba5b43ede136d9a9fba77b2513c5253d16"
+ },
+ {
+  "path": "mods/amendments-1.20-2.2.6.jar",
+  "sha": "576af425c22e509471cecfd5ef833805c5dddb23"
+ },
+ {
+  "path": "mods/ancient_remnants-1.5.2+1.20.1-forge.jar",
+  "sha": "30c2ca1ca92107ea44718b31d5f78c359b58361c"
+ },
+ {
+  "path": "mods/antarchy-forge-1.20.1-2.5.2.jar",
+  "sha": "05bcdc52e46512e904cf303c4359ff21e1b31dbb"
+ },
+ {
+  "path": "mods/anthology-1.0.9+1.20.1-forge.jar",
+  "sha": "133a812c9149044e1a9157c1792c09f4b2c4d574"
+ },
+ {
+  "path": "mods/antos-forge-1.20.1-1.7.1.jar",
+  "sha": "a7ea52e3b99f29118345c0082a1c7b84e109cfb4"
+ },
+ {
+  "path": "mods/architectury-9.2.14-forge.jar",
+  "sha": "d02a8baf7225a2d53a6288738ffda9480c1bce06"
+ },
+ {
+  "path": "mods/ars-mekanica-forge-1.20.1-1.3.0.jar",
+  "sha": "ce5bc4b4a68434044ef6c4ead5fd76f84b5e3534"
+ },
+ {
+  "path": "mods/ars_additions-1.20.1-1.6.7.jar",
+  "sha": "a85242a1848f6d4e35554fc6e4da7629e93930f3"
+ },
+ {
+  "path": "mods/ars_creo-1.20.1-4.3.0.jar",
+  "sha": "3c7aa356817403cf35acc4146e8c3880405c0a0a"
+ },
+ {
+  "path": "mods/ars_elemental-1.20.1-0.6.8.0.jar",
+  "sha": "ef20cafe58d0d7d7c0ed66a4bd671965deab55b7"
+ },
+ {
+  "path": "mods/ars_nouveau-1.20.1-4.12.7-all.jar",
+  "sha": "f9bbdf2cb1c47883458d525ac218333e91687317"
+ },
+ {
+  "path": "mods/ars_technica-1.20.1-1.4.2.jar",
+  "sha": "2db03bfdaec083ae0b5d3ba36d354ab00f85721b"
+ },
+ {
+  "path": "mods/artifacts-forge-9.5.20.jar",
+  "sha": "21bc4550c9f8a0ac8172d3b501c4b4cedb94193d"
+ },
+ {
+  "path": "mods/asianarsenal-0.7.0-mc1.20.1-forge.jar",
+  "sha": "f7061967a9c21471e6d1e7aa6edb93a93a7c2054"
+ },
+ {
+  "path": "mods/azurelib-neo-1.20.1-3.2.14.jar",
+  "sha": "ad6c293ddfda499924c670ada6bceaf25a40b75b"
+ },
+ {
+  "path": "mods/balm-forge-1.20.1-7.3.44.jar",
+  "sha": "ad9349354c92d69d4cc6bfcbd2ff8fe25c53d736"
+ },
+ {
+  "path": "mods/betterarcheology-1.2.1-1.20.1.jar",
+  "sha": "bdfe02ff5869ac9f309c4c53802c489dddac9670"
+ },
+ {
+  "path": "mods/bits_n_bobs-0.0.41.jar",
+  "sha": "11d5ba1f70b1142238b78519e1e9df184590a03d"
+ },
+ {
+  "path": "mods/bookofdragons-1.4.2-1.20.1.jar",
+  "sha": "598c8aab7d3f70ff8b3688464db79ba7f869bb94"
+ },
+ {
+  "path": "mods/camera-forge-1.20.1-1.0.20.jar",
+  "sha": "e17cb6857296d4f2d10ee8b48b4eb6853fc394e0"
+ },
+ {
+  "path": "mods/cc-tweaked-1.20.1-forge-1.122.0.jar",
+  "sha": "61ff7cd6e984b1cc97bbb6fb4ec181598e3aa0ca"
+ },
+ {
+  "path": "mods/cinematic_belongings-forge-1.20.1-1.6.1.jar",
+  "sha": "0b6c569084cdd8fb83fbe6632176f9ecbe960ee0"
+ },
+ {
+  "path": "mods/citadel-2.6.3-1.20.1.jar",
+  "sha": "f26a2720a00169d362cc8e4755b45cc5a4692e51"
+ },
+ {
+  "path": "mods/cloth-config-11.1.165-forge.jar",
+  "sha": "abaf26bdbd17a4d9a1b5208bbbdb84a8f57b6b06"
+ },
+ {
+  "path": "mods/compactmekanismmachinesplus-0.4.2.jar",
+  "sha": "f8eff2a7cd3fd4a30709e60f3bc5efec8a783ce9"
+ },
+ {
+  "path": "mods/crabbot-forge-1.20.1-1.0.0.jar",
+  "sha": "e8d18324deff9eb8e2606756beaf667aeee0ac3d"
+ },
+ {
+  "path": "mods/create-1.20.1-6.0.8.jar",
+  "sha": "024844571fbb890ca0024564a9a3ea94ba8b6d6b"
+ },
+ {
+  "path": "mods/create_easy_structures-0.2-forge-1.20.1.jar",
+  "sha": "920a0d7028faf789dc935ac816cef6e65376e776"
+ },
+ {
+  "path": "mods/create_structure-1.1-forge-1.20.1.jar",
+  "sha": "c3044d57b504c301bcbe47a86f7c177e525d5f8b"
+ },
+ {
+  "path": "mods/createdeco-2.0.3-1.20.1-forge.jar",
+  "sha": "ca8eb24a967217d67add35d046e55b78b4a84456"
+ },
+ {
+  "path": "mods/createfixed-0.3.0-all.jar",
+  "sha": "fe9cc2c207887405c2654bfe873ba18821b99b10"
+ },
+ {
+  "path": "mods/crimsonwitch-1.4.3.jar",
+  "sha": "d07438c07ca3ed4c37b8a84019a1a725e3ba7c9e"
+ },
+ {
+  "path": "mods/cultofazazelforge-1.1.4.12.jar",
+  "sha": "277630a71840bc75d75e45b412e9604df1716b49"
+ },
+ {
+  "path": "mods/curios-forge-5.14.1+1.20.1.jar",
+  "sha": "812899a0f6586d284a22bb5e28a673c0c83c9457"
+ },
+ {
+  "path": "mods/deep_aether-1.20.1-1.1.7.jar",
+  "sha": "d99a2f54b02c7e5eb89928156ac2d16310c80829"
+ },
+ {
+  "path": "mods/defaultoptions-forge-1.20.1-18.0.5.jar",
+  "sha": "04d5336159b5da79cfa92aa64ce36176023b27b5"
+ },
+ {
+  "path": "mods/diegesis-forge-1.20.1-1.0.0-beta.28.jar",
+  "sha": "e215adeae65fadec4c99d09fef3ace2ca515ec84"
+ },
+ {
+  "path": "mods/dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
+  "sha": "20424b3a1971f26ec469816467a7e33fce226f1e"
+ },
+ {
+  "path": "mods/embeddium-0.3.31+mc1.20.1.jar",
+  "sha": "e71d8cb8c1799bba8d78e7d722893dcde2a31fb9"
+ },
+ {
+  "path": "mods/entityculling-forge-1.12.3-mc1.20.1.jar",
+  "sha": "2b7c962fbb239ca2168c39bb0425675d335fa98e"
+ },
+ {
+  "path": "mods/epic-fight-20.15.4-mc1.20.1-forge.jar",
+  "sha": "c4bcb2cc272e8884341fcbe0bf674dc6396b5ca8"
+ },
+ {
+  "path": "mods/epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar",
+  "sha": "c1d0a65650627d16227fa87869242be1fb12157b"
+ },
+ {
+  "path": "mods/epic_fight_avalon-20.12.6.5.jar",
+  "sha": "4fdd09ab9b63dd4368b9bb701b3abd62dfa4fa33"
+ },
+ {
+  "path": "mods/epicarsenal-1.0.5.jar",
+  "sha": "43f086153ed1020756d28c37cbace67ef2261931"
+ },
+ {
+  "path": "mods/ewu-0.0.2-forge-1.20.1b.jar",
+  "sha": "d8d5923ca82ce8e9a0ae20a47d611b95a3bbed8c"
+ },
+ {
+  "path": "mods/expandability-9.0.4.jar",
+  "sha": "8ac198663f4f869ed4fd61e5ddb40da2c88fe82d"
+ },
+ {
+  "path": "mods/faunaengine-1.3-1.20.1-forge.jar",
+  "sha": "e0a674499abfbb3ce1d51c700c89107f748f186c"
+ },
+ {
+  "path": "mods/ferritecore-6.0.1-forge.jar",
+  "sha": "340ebab9296645570d0c7f31c7ec495fde00d0cc"
+ },
+ {
+  "path": "mods/flerovium-forge-1.20.1-1.2.19-all.jar",
+  "sha": "879833c30bd5316a3ded3a3070275636472141e5"
+ },
+ {
+  "path": "mods/fragmentum-5.6.0+1.20.1-forge.jar",
+  "sha": "a24edd5c97ad41f8bbeb86020a0f226ae387b941"
+ },
+ {
+  "path": "mods/framework-forge-1.20.1-0.8.0.jar",
+  "sha": "f16928211bc7a24b99470600f97a8408a612aed9"
+ },
+ {
+  "path": "mods/fzbe-0.6.jar",
+  "sha": "3801818f9baca0ac2cbd897b352dcbc9c603bf49"
+ },
+ {
+  "path": "mods/geckolib-forge-1.20.1-4.8.6.jar",
+  "sha": "523db62292c08216043937a9bf7ca2c10d9889ff"
+ },
+ {
+  "path": "mods/grand-teleport-forge-1.20.1-forge-build300.jar",
+  "sha": "bf6cded6d443efbeff69c2c270407969cf68dcc1"
+ },
+ {
+  "path": "mods/handson_delight-forge-1.20.1-1.9.1.jar",
+  "sha": "90c3215729eb9a8d9b037e80110c2c29856a3ed8"
+ },
+ {
+  "path": "mods/handson_fishing-forge-1.20.1-1.1.6.jar",
+  "sha": "a78f3313fcdb6762f689cafe4fc58311bbe62010"
+ },
+ {
+  "path": "mods/handson_furniture-forge-1.20.1-1.4.0.jar",
+  "sha": "efcef71dddd20c10c43332a3d98c0dc6fb69da31"
+ },
+ {
+  "path": "mods/handson_letsdo-forge-1.20.1-1.3.2.jar",
+  "sha": "fa26edbea132986ce0bc1a210ffd57a5d216c632"
+ },
+ {
+  "path": "mods/handson_vanilla-forge-1.20.1-1.5.0.jar",
+  "sha": "1d1aad6259bd1be58cd675e55d2b4a2032e828b7"
+ },
+ {
+  "path": "mods/integrated_api-forge-1.20.1-1.10.1.jar",
+  "sha": "f78b6fc660a2be4cca1636a61ddab7f17d7a9227"
+ },
+ {
+  "path": "mods/integrated_stronghold-1.1.2+1.20.1-forge.jar",
+  "sha": "348129e0390073773db183db8b78d22d75fe307b"
+ },
+ {
+  "path": "mods/invtweaks-1.20.1-1.2.2.jar",
+  "sha": "3e169ff767b869ebad0c1140853735fb8ec80f61"
+ },
+ {
+  "path": "mods/jei-1.20.1-forge-15.75.0.244.jar",
+  "sha": "7e723e229d9e1d634b995c55899970a413101d3d"
+ },
+ {
+  "path": "mods/justzoom_forge_3.1.0_MC_1.20.1.jar",
+  "sha": "92db54b6e2182b3d272ab8cade07210147785bbf"
+ },
+ {
+  "path": "mods/konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+  "sha": "ed1d70f4fced3fe9d20ba0a3dcb9af02dc49f3a2"
+ },
+ {
+  "path": "mods/letsdo-bakery-forge-2.0.6.jar",
+  "sha": "f84c3597ebc90fee76cdeb23995114fbc197a476"
+ },
+ {
+  "path": "mods/letsdo-farm_and_charm-forge-1.0.14.jar",
+  "sha": "2e2c8365f4979651d37d4b6e4e9f238eb538c59f"
+ },
+ {
+  "path": "mods/letsdo-herbalbrews-forge-1.0.12.jar",
+  "sha": "5277a1b5355bdfcd693b05f9a9f1fbcca710a451"
+ },
+ {
+  "path": "mods/letsdo-meadow-forge-1.3.25.jar",
+  "sha": "5cc588acc6cd7b0263e6b935d78805dc7ad0adf5"
+ },
+ {
+  "path": "mods/letsdo-vinery-forge-1.4.41.jar",
+  "sha": "9a9653de68aa966a692914040ca26d7aac21ea89"
+ },
+ {
+  "path": "mods/libraryferret-forge-1.20.1-4.0.0.jar",
+  "sha": "a92df8f5fda505c9cf3fff5e3cafd7c55f25d092"
+ },
+ {
+  "path": "mods/limitless-chat-fabric+forge-1.1.0-1.20.1.jar",
+  "sha": "ca965715413c24138548a5508df00ac668056807"
+ },
+ {
+  "path": "mods/lionfishapi-3.0.jar",
+  "sha": "2da33d9d89d70602d62107faa5d326a8028ef771"
+ },
+ {
+  "path": "mods/lrtactical-forge-1.20.1-0.4.4.jar",
+  "sha": "880cdf27de07ac70b7f8166270c254d0b584704f"
+ },
+ {
+  "path": "mods/mekanism_enchantable-forge-1.20.1-v0.1.3.jar",
+  "sha": "bb2a2edcf39f92513221333819e9e182cc844743"
+ },
+ {
+  "path": "mods/mekanism_extras-1.20.1-1.5.0.jar",
+  "sha": "5c72f7c91fe297b7626d8d373228315953899863"
+ },
+ {
+  "path": "mods/mekanism_trimming-1.20.1-1.0.jar",
+  "sha": "d726549c236a5d72beb69136ffb77b11f78d92e9"
+ },
+ {
+  "path": "mods/mekmm-1.20.1-1.2.1.jar",
+  "sha": "f7f3f1229604c41a896720a7fc8334b3b0f9daa8"
+ },
+ {
+  "path": "mods/melon_tacz_additions-forge-1.20.1-1.2.0-hotfix.jar",
+  "sha": "98c437e14bfac741b734f24f30f06f6406b5c41a"
+ },
+ {
+  "path": "mods/mezz_config-1.20.1-forge-0.7.5.jar",
+  "sha": "b88809352daef5364cdd823784684a0290920d32"
+ },
+ {
+  "path": "mods/mnwe-FORGE-1.9.0-1.20.1.jar",
+  "sha": "0e11a061495e8a150d93a0053a91d2abb57ba256"
+ },
+ {
+  "path": "mods/modernfix-forge-5.28.10+mc1.20.1.jar",
+  "sha": "0330977c2e726bdaddbe2b6aa8e41e2d714068e6"
+ },
+ {
+  "path": "mods/moonlight-1.20-2.16.39-forge.jar",
+  "sha": "5870274a831f0ff80604c5e2c23486e49ea1942a"
+ },
+ {
+  "path": "mods/moreculling-0.24.9-all.jar",
+  "sha": "471784e8f4cfd5fe349e962d5e4bc4a0af7a4295"
+ },
+ {
+  "path": "mods/moremekasuitmodules-1.20.1-1.0.2.jar",
+  "sha": "230feb1c1834a458d0733024c20a1cbfab0cb439"
+ },
+ {
+  "path": "mods/muchmoredungeons-forge-1.20.1-2.0.2.jar",
+  "sha": "ab2029620bf34ace8580db4ce89cd8e95a897956"
+ },
+ {
+  "path": "mods/not_enough_glyphs-1.20.1-3.2.1.1.jar",
+  "sha": "4df6c739d815e98fc82659979d057d0605a3c280"
+ },
+ {
+  "path": "mods/notsoshrimple-forge-1.20.1-2.3.3.jar",
+  "sha": "8a2045fa46b427e3350557be5985389924d33a08"
+ },
+ {
+  "path": "mods/oculus-mc1.20.1-1.8.0.jar",
+  "sha": "c9805de0c5babe8648410647f054be93141a9270"
+ },
+ {
+  "path": "mods/offgrid-forge-1.0.7+1.20.1.jar",
+  "sha": "2a45dc82ae83c2d466e4a53e4b32f65147bccf90"
+ },
+ {
+  "path": "mods/packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+  "sha": "3109db1433f8b7f9e42339394cb7df05379992f8"
+ },
+ {
+  "path": "mods/player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+  "sha": "d9a89353152da2ec40b460ddfd789eb8bf341e76"
+ },
+ {
+  "path": "mods/recruits-1.20.1-1.15.2.jar",
+  "sha": "ea2de57b6ff4cc68d18468d8c832157e2e9ff975"
+ },
+ {
+  "path": "mods/refurbished_furniture-forge-1.20.1-1.0.20.jar",
+  "sha": "d26473f0bc6ce480cb836b439442cf0411a4aabd"
+ },
+ {
+  "path": "mods/rubidium-extra-0.5.4.4+mc1.20.1-build.131.jar",
+  "sha": "9c0f74a5497213f979594ec0d6dd3a6c4957cd67"
+ },
+ {
+  "path": "mods/saintsdragons-0.9.88+forge-1.20.1.jar",
+  "sha": "70ef707bca0da70953b9c4dd5886761d2f0baca7"
+ },
+ {
+  "path": "mods/sizeable_foliage-forge-1.20.1-1.4.0.jar",
+  "sha": "79c2d0b54fec487122d34677fcb92ec0f6b00ca5"
+ },
+ {
+  "path": "mods/smallships-2.0.2-forge-1.20.1.jar",
+  "sha": "775eddb165eeaa2618dc944fcac929ac59090b78"
+ },
+ {
+  "path": "mods/sodium_dynamic_lights-2.0.2-1.20.1-forge.jar",
+  "sha": "a6dbb1025a4369016ac901550ccd466240255190"
+ },
+ {
+  "path": "mods/sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+  "sha": "938e3a82272ba65b08ab11f117d625d36d47fb2c"
+ },
+ {
+  "path": "mods/sophisticatedcore-1.20.1-1.5.49.2538.jar",
+  "sha": "be04043c0c79c0c5f65d1b62897b497e473a67fa"
+ },
+ {
+  "path": "mods/sophisticatedstorage-1.20.1-1.5.32.2285.jar",
+  "sha": "12e5d38f55df28d41790dcf0a634d5509d357e8e"
+ },
+ {
+  "path": "mods/starbunclemania-1.20.1-1.2.3.0.jar",
+  "sha": "e7f5031c4cbbc4101e7b4d00a9ea7d007fba430a"
+ },
+ {
+  "path": "mods/supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+  "sha": "afbcf5a5a12fd262e1d917b8d581ccd944f8617b"
+ },
+ {
+  "path": "mods/supplementaries-1.20-3.1.45-forge.jar",
+  "sha": "4e3579b60c1a8cc38e2c482ad907175cceebd93f"
+ },
+ {
+  "path": "mods/tacz-forge-1.20.1-1.2.0-hotfix2.jar",
+  "sha": "91ac3a3eaa5d1b80268810737b8aec512abed815"
+ },
+ {
+  "path": "mods/tacz-mesh-loader-forge-1.20.1-0.3.0.jar",
+  "sha": "5efe0acafe43d95c01605bac7312977dd491a122"
+ },
+ {
+  "path": "mods/tacz_turrets-forge-4.7.0-1.20.1.jar",
+  "sha": "beffa79f394c1815885b4628adacd558d2cc084f"
+ },
+ {
+  "path": "mods/taczaddon-1.2.0-hotfix2-forge-1.20.1.jar",
+  "sha": "7c89ecaa4a401fa9cad93e5db0d11907d5ad7cff"
+ },
+ {
+  "path": "mods/taczso-forge-1.20.1-1.4.5.jar",
+  "sha": "4ee1e721e46a68bc8fe4eae1975e4bdca9622428"
+ },
+ {
+  "path": "mods/threateningly_mobs-1.1.1-forge-1.20.1.jar",
+  "sha": "726d6c64a49a8de558baf8ca03af740ddc45bb20"
+ },
+ {
+  "path": "mods/tombstone-1.20.1-9.1.5.jar",
+  "sha": "6c439cab7854efc8225c6b56b29817b374375b06"
+ },
+ {
+  "path": "mods/toomanyglyphs-1.20.1-2.3.2.12345.jar",
+  "sha": "ee3ad5a9c86910618b58ec9f32b19a8591982e7b"
+ },
+ {
+  "path": "mods/vista-1.20-3.1.3-forge.jar",
+  "sha": "7b755225d6ebc7e164af57f57db4a7cafe240eed"
+ },
+ {
+  "path": "mods/waystones-forge-1.20.1-14.1.21.jar",
+  "sha": "0fd89a8cdf5bf631056dc02c5643f5dbcad3146d"
+ },
+ {
+  "path": "mods/xaerominimap-forge-1.20.1-26.6.0.jar",
+  "sha": "00584245fb034191894dbb666f787b29e84127ea"
+ },
+ {
+  "path": "recursos.py",
+  "sha": "4e2c12b659bddc9cb35d2909758c67cf2071f893"
+ },
+ {
+  "path": "shaderpacks/ComplementaryUnbound_r5.10.1.zip",
+  "sha": "4301b40df040dd4460a6dd8f6ce48d67244e0fca"
+ },
+ {
+  "path": "sincronizador.py",
+  "sha": "ea701afb1314d81b4ba7d16d927496e3380b2e09"
+ },
+ {
+  "path": "tacz/1.20.1Forge-TACZ1.2.0-Arcana1.4.2-ClassicR_1.1.4.zip",
+  "sha": "65295592aa0213868277f873348af890088e9518"
+ },
+ {
+  "path": "tacz/Suffuse-GunSmoke-Pack1.0.8-hotfix.zip",
+  "sha": "dcf2beb74d862dfed697e562c9677642239ac03a"
+ },
+ {
+  "path": "tacz/Tacz1.2.0-EMXRE-Refactor-Gunspack-v1.0.0.zip",
+  "sha": "107ba3313890c4fe7c96d89a60a382ccedb52afc"
+ },
+ {
+  "path": "tacz/ww2 1.0.4.zip",
+  "sha": "40f4685b02cf0dd138d710506a461e89a085d6c9"
+ }
+]
