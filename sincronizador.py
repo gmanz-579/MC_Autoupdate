@@ -103,10 +103,11 @@ def auto_actualizar(archivos):
         return False
     bat = os.path.join(tempfile.gettempdir(), "actualizar_mc_autoupdate.bat")
     with open(bat, "w") as f:
-        f.write(f'@echo off\ntimeout /t 2 /nobreak >nul\n'
-                f'move /y "{nuevo}" "{exe}"\nstart "" "{exe}"\ndel "%~f0"\n')
+        # las rutas van por variables de entorno: escritas en el .bat, la ñ y las tildes se rompen
+        f.write('@echo off\ntimeout /t 2 /nobreak >nul\n'
+                'move /y "%MCAU_NUEVO%" "%MCAU_EXE%"\nstart "" "%MCAU_EXE%"\ndel "%~f0"\n')
     # PYINSTALLER_RESET_ENVIRONMENT: que el .exe nuevo arranque como instancia independiente
-    entorno = {**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1"}
+    entorno = {**os.environ, "PYINSTALLER_RESET_ENVIRONMENT": "1", "MCAU_NUEVO": nuevo, "MCAU_EXE": exe}
     subprocess.Popen(["cmd", "/c", bat], env=entorno, creationflags=subprocess.CREATE_NO_WINDOW)
     return True
 
